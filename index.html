@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#530e66" />
+  <title>З Днем народження — 44</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="sunset">
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+  <div class="emoji-layer" id="emoji-layer" aria-hidden="true"></div>
+  <div class="lanterns-layer" id="lanterns-layer" aria-hidden="true"></div>
+  <div class="ribbons-layer" aria-hidden="true">
+    <span class="ribbon r1"></span>
+    <span class="ribbon r2"></span>
+    <span class="ribbon r3"></span>
+    <span class="ribbon r4"></span>
+  </div>
+
+  <div class="garland" aria-hidden="true">
+    <svg id="garland-svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path
+        d="M -20 14 Q 150 92 300 24 T 600 28 T 900 24 T 1220 18"
+        fill="none"
+        stroke="rgba(255,255,255,0.48)"
+        stroke-width="3.2"
+      />
+    </svg>
+  </div>
+
+  <main class="card" id="card">
+    <div class="card-sheen" aria-hidden="true"></div>
+
+    <div class="top-meta">
+      <span class="badge">44 роки</span>
+    </div>
+
+    <h1>З Днем народження</h1>
+    <p class="subtitle">Вечір тепла, чесних підсумків і нових маршрутів</p>
+
+    <div class="streak-wrap">
+      <div class="flame-stage" id="flame-stage" style="--power: 0.04;">
+        <div class="flame-aura" aria-hidden="true"></div>
+        <div class="flame-ring" aria-hidden="true"></div>
+        <div class="flame-pedestal" aria-hidden="true"></div>
+
+        <svg class="flame-svg" viewBox="0 0 240 280" aria-hidden="true">
+          <defs>
+            <radialGradient id="outerGlow" cx="50%" cy="76%" r="58%">
+              <stop offset="0%" stop-color="#ff5a1f" stop-opacity="0.72" />
+              <stop offset="55%" stop-color="#e60067" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#e60067" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="flameOuterGrad" x1="50%" y1="100%" x2="50%" y2="2%">
+              <stop offset="0%" stop-color="#9e0046" />
+              <stop offset="32%" stop-color="#ff2e55" />
+              <stop offset="68%" stop-color="#ff8c00" />
+              <stop offset="100%" stop-color="#fff078" />
+            </linearGradient>
+
+            <linearGradient id="flameMidGrad" x1="50%" y1="100%" x2="50%" y2="14%">
+              <stop offset="0%" stop-color="#ff3d00" />
+              <stop offset="55%" stop-color="#ffae00" />
+              <stop offset="100%" stop-color="#fff8b0" />
+            </linearGradient>
+
+            <linearGradient id="flameCoreGrad" x1="50%" y1="100%" x2="50%" y2="30%">
+              <stop offset="0%" stop-color="#ff9100" />
+              <stop offset="65%" stop-color="#ffe57f" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </linearGradient>
+
+            <filter id="flameBlur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" />
+            </filter>
+          </defs>
+
+          <circle cx="120" cy="182" r="95" fill="url(#outerGlow)" class="svg-glow" />
+
+          <path
+            class="flame-lick back"
+            fill="url(#flameOuterGrad)"
+            filter="url(#flameBlur)"
+            d="M120 245 C62 245 36 196 52 146 C62 114 92 94 98 62 C113 84 114 103 118 112 C122 72 144 40 164 16 C164 56 178 86 194 116 C214 154 205 214 165 237 C150 245 135 245 120 245 Z"
+          />
+
+          <path
+            class="flame-lick main"
+            fill="url(#flameOuterGrad)"
+            d="M120 246 C72 246 49 202 58 158 C65 126 91 107 100 78 C113 98 117 118 122 128 C128 84 146 53 162 28 C164 67 177 95 190 124 C205 158 197 212 162 236 C148 245 134 246 120 246 Z"
+          />
+
+          <path
+            class="flame-lick mid"
+            fill="url(#flameMidGrad)"
+            d="M121 244 C86 244 70 212 76 178 C81 151 103 132 114 105 C124 125 131 134 139 114 C146 135 162 152 168 178 C174 207 156 244 121 244 Z"
+          />
+
+          <path
+            class="flame-lick core"
+            fill="url(#flameCoreGrad)"
+            d="M121 242 C98 242 90 220 94 198 C98 179 113 164 122 146 C131 164 144 179 147 198 C151 220 142 242 121 242 Z"
+          />
+        </svg>
+
+        <div class="age-overlay">
+          <span class="age-number" id="age-number" aria-live="polite">1</span>
+        </div>
+      </div>
+
+      <div class="streak-label" id="streak-label">Розпалюємо 44 роки</div>
+      <div class="streak-meter" aria-hidden="true">
+        <div class="streak-meter-fill" id="streak-meter-fill"></div>
+      </div>
+      <div class="streak-stats">
+        <div class="stat-box">
+          <span class="stat-value">44</span>
+          <span class="stat-name">років досвіду</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="spark-counter" aria-live="polite">0</span>
+          <span class="stat-name">іскор світла</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish">
+      <p>
+        44 роки — це вже хороший досвід і водночас час, коли ще багато цікавого попереду.
+        Нехай у житті буде більше спокійних ранків, міцного здоров’я і людей поруч, з якими не треба нічого удавати.
+      </p>
+      <p>
+        Хай робота приносить нормальний результат, а не виснаження, вдома завжди чекає тепло і затишок, а кожне рішення веде туди, де справді добре.
+      </p>
+    </div>
+
+    <section class="milestones" aria-label="Орієнтири року">
+      <article class="milestone-card">
+        <span class="milestone-tag">Весна</span>
+        <h3>Свіжий старт</h3>
+        <p>Менше зайвого шуму, більше ясності в планах і легший крок у справах.</p>
+      </article>
+      <article class="milestone-card">
+        <span class="milestone-tag">Літо</span>
+        <h3>Живий відпочинок</h3>
+        <p>Довгі вечори, дорога без поспіху і справжнє відновлення сил.</p>
+      </article>
+      <article class="milestone-card">
+        <span class="milestone-tag">Осінь</span>
+        <h3>Міцний результат</h3>
+        <p>Надійні домовленості, впевненість у досвіді і вчасна підтримка.</p>
+      </article>
+      <article class="milestone-card">
+        <span class="milestone-tag">Зима</span>
+        <h3>Теплий дім</h3>
+        <p>Затишок, спокій у думках і відчуття, що рік прожито гідно.</p>
+      </article>
+    </section>
+
+    <section class="mood-bar" aria-label="Атмосфера фону">
+      <span class="mood-label">Світло вечора:</span>
+      <div class="mood-buttons" role="group" aria-label="Вибір теми фону">
+        <button class="mood-btn active" type="button" data-theme="sunset" aria-pressed="true">Захід</button>
+        <button class="mood-btn" type="button" data-theme="ember" aria-pressed="false">Жар</button>
+        <button class="mood-btn" type="button" data-theme="velvet" aria-pressed="false">Оксамит</button>
+      </div>
+    </section>
+
+    <section class="capsule" id="capsule" aria-label="Капсула побажань">
+      <div class="capsule-head">
+        <div>
+          <div class="capsule-title">Капсула побажань на рік</div>
+          <div class="capsule-sub">50 передбачень усередині</div>
+        </div>
+        <span class="capsule-counter" id="capsule-counter">#— / 50</span>
+      </div>
+
+      <div class="capsule-viewport" id="capsule-viewport">
+        <p class="prediction-text" id="prediction-text" aria-live="polite">
+          Натисни кнопку і дістань випадкове передбачення на рік.
+        </p>
+      </div>
+
+      <div class="capsule-actions">
+        <button class="capsule-btn primary" id="random-btn" type="button">Відкрити випадкове передбачення</button>
+      </div>
+    </section>
+
+    <footer class="card-footer">
+      <span>З теплом на 44-й рік</span>
+      <span class="footer-dot" aria-hidden="true">•</span>
+      <span id="toast-note" aria-live="polite">Кожен клік запалює настрій</span>
+    </footer>
+  </main>
+
+  <script src="canvas.js" defer></script>
+</body>
+</html>
